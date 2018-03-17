@@ -1,8 +1,7 @@
 # Api documentation
 Work In progress
 
-## Concepts
-**Validator object**
+## Validator object
 
 An object that describes, for each property, the _Validation functions_ that should be executed in order to validate said property. Each property must be assign either : a _Validator object_, a _Validation function_ or an array of _Validation function_. The following is a simple example, see _collection_ for more info.
 
@@ -24,7 +23,7 @@ const UserValidator = {
 }
 ```
 
-**Validation function / custom Validation function**
+##Validation function / custom Validation function
 
 A function whose sole purpose is to validate a single property.
 
@@ -52,13 +51,22 @@ The _params_ member should contain any value that will be needed later in order 
 The object that needs to be validated against a _Validator object_
 
 **config**
-Object that is passed on to each _Validation function_. This object allows access to common parameters and utility functions. Overriding any utility function will alter the behavior of all _Validation function_ defined in Sapin. If no config object is passed to the _validate_ function, the following default configuration will be used: 
+Object that is passed on to each _Validation function_. See _config_ below.
 
-* useTrim : true|false : (default true) When true, the _validate_ function will trim the value (if it's a string) before passing it on to the _Validation functions_. It is possible to enable this behavior globally and disable it on a specific property by including _noTrim_ in it's _Validation functions_ array.
+## Config
+This object allows access to common parameters and utility functions. Overriding any utility function will alter the behavior of all _Validation function_ defined in Sapin. If no config object is passed to the _validate_ function, the following default configuration will be used: 
 
-* isEmptyValue (value: any) : returns true if the value should be considered empty. Note that the value it received has been trimed if the config was set so. Unless the _Validation function_ is some kind of "required" variant, it should return no error when the given value is empty. The default behavior of this function is to consider _undefined_, _null_ and '' as empty values. 
+**useTrim : true|false (default true)**
 
-* getValue (entity: object, path: string, validators: array of functions, config: object) : this function is used by the main loop to retrieve the data of _entity_ at _path_. The _validators_ parameter is provided so that the function can look for processing functions such as _noTrim_. The default behavior is to get the value and, if it is a string, trim it if _config.useTrim_ is set to true. Overriding this function will affect the behavior of all of sapin's _validation functions_.  
+When true, the _validate_ function will trim the value (if it's a string) before passing it on to the _Validation functions_. It is possible to enable this behavior globally and disable it on a specific property by including _noTrim_ in it's _Validation functions_ array.
+
+**isEmptyValue (value: any)**
+
+Returns true if the value should be considered empty. Note that the value it received has been trimed if the config was set so. Unless the _Validation function_ is some kind of "required" variant, it should return no error when the given value is empty. The default behavior of this function is to consider _undefined_, _null_ and '' as empty values. 
+
+**getValue (entity: object, path: string, validators: array of functions, config: object)**
+
+This function is used by the main loop to retrieve the data of _entity_ at _path_. The _validators_ parameter is provided so that the function can look for processing functions such as _noTrim_. The default behavior is to get the value and, if it is a string, trim it if _config.useTrim_ is set to true. Overriding this function will affect the behavior of all of sapin's _validation functions_.  
 
 * getNumber (value: any) : Used by all _numbers validation_ functions to convert value into a string. **The default behavior is to first replace any coma** with a dot so that users can enter either '50.55' or '55,55'. The function should return _NaN_ for invalid values.
 
