@@ -39,13 +39,13 @@ A custom _validation function_ must accept an object with the following properti
 Custom Validation function should use _config.isEmptyValue_ first in order to avoid returning an error on an empty field. The function should return _null_ when no errors where encountered, or either a string or an object with the following structure:
 ```js
 // sample error object
-const UserValidator = {
+const err = {
  error: 'string that uniquely identify the error, or the message to be displayed',
 params: {
   someParam: 56
 }
 ```
-The _params_ member should contain any value that will be needed later in order to translate the error (see _config.formatError_)
+The _params_ member should contain any value that will be needed later in order to translate the error (see _config.formatError_). This member can be null if no parameters are needed.
 
 **entity**
 
@@ -54,9 +54,18 @@ The object that needs to be validated against a _Validator object_
 **config**
 Object that is passed on to each _Validation function_. This object allows access to common parameters and utility functions. Overriding any utility function will alter the behavior of all _Validation function_ defined in Sapin. If no config object is passed to the _validate_ function, the following default configuration will be used: 
 
-* useTrim : true|false : (default true) When true, the validate function will trim the value (if it's a string) before passing it to the Validation functions. It is possible to enable this behavior globally and disable it on any property by including the _noTrim_ Validation function in the corresponding property Validation functions array.
+* useTrim : true|false : (default true) When true, the _validate_ function will trim the value (if it's a string) before passing it on to the _Validation functions_. It is possible to enable this behavior globally and disable it on a specific property by including _noTrim_ in it's _Validation functions_ array.
 
-* isEmptyValue (value: any) : returns true if the value is empty. Unless the Validation function is some kind of "required" variant, it should return no error when the given value is empty. The default behavior of this function is to consider _undefined_, _null_ and '' as empty values. 
+* isEmptyValue (value: any) : returns true if the value should be considered empty. Note that the value it received has been trimed if the config was set so. Unless the _Validation function_ is some kind of "required" variant, it should return no error when the given value is empty. The default behavior of this function is to consider _undefined_, _null_ and '' as empty values. 
+
+* getValue (entity: object, path: string, validators: array of functions, config: object) : this function is used by the main loop to retrieve the data of _entity_ at _path_. The _validators_ parameter is provided so that the function can look for processing functions such as _noTrim_. The default behavior is to get the value and, if it is a string, trim it if _config.useTrim_ is set to true. Overriding this function will affect the behavior of all of sapin's _validation functions_.  
+
+* getNumber (value: any) : Used by all _numbers validation_ functions to convert value into a string. **The default behavior is to first replace any coma** with a dot so that users can enter either '50.55' or '55,55'. The function should return _NaN_ for invalid values.
+
+* formatError (error: object, config: object) : This function is called whenever a _validation function_ returns a non null value. The default behavior simply returns the _error_ object. You can override this function if you can to translate the error before it gets inserted in the global error object.
+
+* params: object : parameters that need to be passed on globally. This would be a good place to put the formatError parameters such as the locale. 
+
 
  
 ## API 
