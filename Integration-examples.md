@@ -2,7 +2,7 @@
 
 As explained in the quick overview section, it is possible to provide a _formatError_ function to the _config_ object that can be used to translate any errors. This section demonstrates how you can achieve this using the [i18next](https://www.i18next.com/) library.
 
-First you translate your errors in the your locale files like so:
+First you define error translations in your locale files:
 
 ```js
 // locale.fr.json
