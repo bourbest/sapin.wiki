@@ -19,12 +19,12 @@ First you define error translations in your locale files:
   "invalidRange" : "The value must be within {{minValue}} and {{maxValue}}"
 }
 ```
-Then you setup your Sapin configuration file and provide it with the translate function
+Then you setup a selector to get access to the Sapin config
 ```js
-// app-reducer.js
+// app selectors
 import {createConfig} from 'sapin'
 import {i18next} from 'i18next'
-
+import {createSelector} from 'reselect'
 
 // my translate error function
 const translateError = ({error, params}, config) => {
@@ -39,36 +39,19 @@ const translateError = ({error, params}, config) => {
   return i18next.t(error, i18Params)
 }
 
-const initialState = {
-  sapinConfig: createConfig({
-    formatError: translateError,
-    params: {locale: 'fr'}
-  }, 
-  locale: 'fr'
-}
+// get locale from state or URL (props)
+export const getLocale = (state, props) => state.app.locale
 
-// global app reducer
-const appReducer = (state = initialState, action = {}) => {
-  const newState = {...state}
-  switch (action.type) {
-    case Actions.SET_LOCALE:
-      newState.locale = action.locale
-      newState.sapinConfig = createConfig({
-        formatError: translateError,
-        params: {locale: action.locale}
-      }  
-      return newState
-
-    default:
-      return state
+// use reselect in order to avoid creating the config object on each render
+export const getSapinConfig = createSelector(
+  [getLocale],
+  (locale) => {
+    return createConfig({
+      formatError: translateError,
+      params: {locale}
+    }
   }
-}
-```
-
-Expose a selector for your components to get access to the configuration
-```js
-// app selectors
-export const getSapinConfig = (state) => state.app.sapinConfig
+)
 ```
 
 And finally validate your form component:
@@ -92,31 +75,29 @@ const ClientValidator = {
 class EditClientPage extends React.PureComponent {
 ...
   
+  // if you don't use redux-form
   handleSubmit () {
     const {formValues, sapinConfig} = this.props
     const errors = validate(formValues, ClientValidator, sapinConfig)
     // do something with errors
   }
-
-  
-  render () {
-    ...
-  }
+...
 }
 
-const mapStateToProps = (state) => {
+const mapStateToProps = (state, props) => {
   return {
     formValues: ClientSelector.getFormValues(state),
-    sapinConfig: getSapinConfig(state)
+    sapinConfig: getSapinConfig(state, props)
   }
 }
 
-EditClientPage.propTypes = {
-  formValues: PropTypes.object,
-  sapinConfig: PropTypes.object.isRequired
+const validateClient = (values, props) => {
+  return validate(values, ClientValidator, props.sapinConfig)
 }
 
-const ConnectedEditClientPage = connect(mapStateToProps)(EditClientPage)
-
-export default ConnectedEditClientPage
+// if you use redux-forms
+const ConnectedClientForm = reduxForm({
+  form: 'clients',
+  validate: validateClient
+})(EditClientPage )
 ```
