@@ -64,7 +64,7 @@ import {connect} from 'react-redux'
 
 // actions and selectors
 import {getSapinConfig} from '../../modules/app/selectors'
-import {validate} from 'sapin'
+import {validate, required, withinRange, isInteger} from 'sapin'
 
 const ClientValidator = {
   age: [isInteger, withinRange(18, 99)],
