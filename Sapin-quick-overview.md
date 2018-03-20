@@ -1,4 +1,4 @@
-# Api documentation
+# High level API overview
 
 ## Validator object
 
