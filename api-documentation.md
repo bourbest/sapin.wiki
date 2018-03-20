@@ -1,5 +1,4 @@
 # Api documentation
-Work In progress
 
 ## Validator object
 
