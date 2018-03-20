@@ -21,11 +21,14 @@ Then you setup your Sapin configuration file and provide it with the translate f
 ```js
 // app-reducer.js
 import {createConfig} from 'sapin'
-import {i18next} from 'i18next
+import {i18next} from 'i18next'
 
 
 // my translate error function
 const translateError = ({error, params}, config) => {
+  // params contains the error parameters that should be included in the error message
+  // param names must match those used in the locale file, ex.: minValue, maxValue
+  // see each validation function documentation
   params = params || {}
   const i18Params = {
     ...params,
@@ -37,7 +40,7 @@ const translateError = ({error, params}, config) => {
 const initialState = {
   sapinConfig: createConfig({
     formatError: translateError,
-    params: {locale: 'fr}
+    params: {locale: 'fr'}
   }, 
   locale: 'fr'
 }
@@ -77,6 +80,12 @@ import {connect} from 'react-redux'
 // actions and selectors
 import {getSapinConfig} from '../../modules/app/selectors'
 import {validate} from 'sapin'
+
+const ClientValidator = {
+  age: [isInteger, withinRange(18, 99)],
+  firstName: required,
+  lastName: required
+}
 
 class EditClientPage extends React.PureComponent {
 ...
