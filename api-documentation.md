@@ -23,7 +23,7 @@ const UserValidator = {
 }
 ```
 
-##Validation function / custom Validation function
+## Validation function / custom Validation function
 
 A function whose sole purpose is to validate a single property.
 
@@ -46,15 +46,24 @@ params: {
 ```
 The _params_ member should contain any value that will be needed later in order to translate the error (see _config.formatError_). This member can be null if no parameters are needed.
 
-**entity**
-
-The object that needs to be validated against a _Validator object_
-
-**config**
-Object that is passed on to each _Validation function_. See _config_ below.
-
 ## Config
-This object allows access to common parameters and utility functions. Overriding any utility function will alter the behavior of all _Validation function_ defined in Sapin. If no config object is passed to the _validate_ function, the following default configuration will be used: 
+This object allows access to common parameters and utility functions. It can be augmented or overriden using the _createConfig_ function. Overriding any utility function will alter the behavior of all _Validation function_ defined in Sapin. 
+
+The config object can be created this way:
+```js
+// my global sapin config object
+const sapingConfig = createConfig({
+  useTrim: false,
+  params: {
+    language: 'en'
+  }
+}
+
+// then later
+const errors = validate(entity, ValidatorObject, sapingConfig)
+```
+
+The _createConfig_ function expects an object with any of these properties : 
 
 **useTrim : true|false (default true)**
 
@@ -62,24 +71,25 @@ When true, the _validate_ function will trim the value (if it's a string) before
 
 **isEmptyValue (value: any)**
 
-Returns true if the value should be considered empty. Note that the value it received has been trimed if the config was set so. Unless the _Validation function_ is some kind of "required" variant, it should return no error when the given value is empty. The default behavior of this function is to consider _undefined_, _null_ and '' as empty values. 
+A function that returns true if the value of a property should be considered empty. Note that the value it receives has been trimed if the config is set so. Unless the _Validation function_ is some kind of "required" variant, it should return no error when the given value is empty. The default behavior of this function is to consider _undefined_, _null_ and '' as empty values. 
 
 **getValue (entity: object, path: string, validators: array of functions, config: object)**
 
-This function is used by the main loop to retrieve the data of _entity_ at _path_. The _validators_ parameter is provided so that the function can look for processing functions such as _noTrim_. The default behavior is to get the value and, if it is a string, trim it if _config.useTrim_ is set to true. Overriding this function will affect the behavior of all of sapin's _validation functions_.  
+A function that is used by the main loop to retrieve the data of _entity_ at _path_. The _validators_ parameter is provided so that the function can look for processing functions such as _noTrim_. The default behavior is to get the value and, if it is a string, trim it if _config.useTrim_ is set to true. Overriding this function will affect the behavior of all of sapin's _validation functions_.  
 
-* getNumber (value: any) : Used by all _numbers validation_ functions to convert value into a string. **The default behavior is to first replace any coma** with a dot so that users can enter either '50.55' or '55,55'. The function should return _NaN_ for invalid values.
+**getNumber (value: any)**
 
-* formatError (error: object, config: object) : This function is called whenever a _validation function_ returns a non null value. The default behavior simply returns the _error_ object. You can override this function if you can to translate the error before it gets inserted in the global error object.
+Used by all _numbers validation_ functions to convert value into a _Number_. The default behavior is to **first replace any coma** with a dot so that users can enter either '50.55' or '55,55'. The function should return _NaN_ for invalid values.
 
-* params: object : parameters that need to be passed on globally. This would be a good place to put the formatError parameters such as the locale. 
+**formatError (error: object, config: object)**
+This function is called whenever a _validation function_ returns a non null value. The default behavior simply returns the _error_ object. You can override this function if you want to translate the error before it gets inserted in the global error object (like _syncError_ of redux-forms).
 
+**params: object**
+Parameters object that needs to be passed on globally. This would be a good place to put the formatError parameters such as the locale. 
 
- 
-## API 
-**validate (entity: object, validator: Validator, config: object)**
+## validate (entity: object, validator: Validator, config: object = DefaultSapinConfig)
 
-This is the main function that will iterate over each property and check if any of its corresponding validation functions produces an error. The validation functions are executed in the order they are defined. The validation function stops at the first error encountered. 
+This is the main function that will iterate over each property and check if any of its corresponding validation functions produces an error. The validation functions are executed in the order they are defined. Only the first error encountered per property is returned. 
 
 
 
