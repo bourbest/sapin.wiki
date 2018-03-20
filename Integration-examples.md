@@ -7,12 +7,14 @@ First you define error translations in your locale files:
 ```js
 // locale.fr.json
 "sapin": {
+  "required", "Requis",
   "invalidInteger" : "Nombre entier invalide",
   "invalidRange" : "La valeur doit être comprise entre {{minValue}} et {{maxValue}}"
 }
 
 // locale.en.json
 "sapin": {
+  "required": "Required",
   "invalidInteger" : "Invalid integer number",
   "invalidRange" : "The value must be within {{minValue}} and {{maxValue}}"
 }
