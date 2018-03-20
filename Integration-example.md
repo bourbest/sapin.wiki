@@ -1,4 +1,4 @@
-# i18next and redux example
+# i18next, redux and redux-forms example
 
 As explained in the quick overview section, it is possible to provide a _formatError_ function to the _config_ object that can be used to translate any errors. This section demonstrates how you can achieve this using the [i18next](https://www.i18next.com/) library.
 
