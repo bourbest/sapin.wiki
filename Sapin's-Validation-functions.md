@@ -183,3 +183,26 @@ const Validator = {
   }
 }
 ```
+
+**withinRange(minValue: Number, maxValue: Number)**
+
+Field's value is converted to a _Number_ and then compared to _minValue_ and _maxValue_. The function returns 'invalidNumber' if the field's value is _NaN_, or 'valueNotInRange' if the value falls outside the acceptable range.
+
+```js
+// usage
+const Validator = {
+  quantity: [isInteger, withinRange(1, 10)]
+  ...
+}
+// sample error
+{
+  quantity: {
+    error: 'valueNotInRange',
+    params: {
+      value: '17',
+      minValue: 1,
+      maxValue: 10
+    }
+  }
+}
+```
