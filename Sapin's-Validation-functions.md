@@ -206,3 +206,29 @@ const Validator = {
   }
 }
 ```
+
+# String fields
+
+**maxLength(maxLength: Number), minLength(minLength: Number)**
+
+Validate that the string length is at least/most _length_. Note that minLength does not mean the value is required. This behavior allows the user to leave the field empty, but if the user provides a value, it must be at least that long.
+* maxLength: 'valueTooLong'
+* minLength: 'valueNotLongEnough'
+
+```js
+// usage
+const Validator = {
+  password: [required, minLength(6)]
+  ...
+}
+// sample error
+{
+  quantity: {
+    error: 'valueNotLongEnough',
+    params: {
+      value: 'aaaaa',
+      minLength: 6
+    }
+  }
+}
+```
