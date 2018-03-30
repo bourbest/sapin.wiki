@@ -15,8 +15,8 @@ const AddressValidator = {
   stateId: [required]
 }
 
-const twoAddressesRequired = (collection) => {
-  if (!collection || collection.length < 2) return 'atLeastTwoRequired'
+const twoAddressesRequired = ({value}) => {
+  if (!value || value.length < 2) return 'atLeastTwoRequired'
   return null
 }
 
