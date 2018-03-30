@@ -64,3 +64,48 @@ const Validator = {
   }
 }
 ```
+
+# Number fields
+
+**isNumber**
+
+Field value must be a valid number.
+
+```js
+// usage
+const Validator = {
+  myField: isNumber
+  ...
+}
+// sample error
+{
+  myField: {
+    error: 'invalidNumber',
+    params: {
+      value: '12d322'
+    }
+  }
+}
+```
+
+
+**isInteger**
+
+Field value must be a valid integer.
+
+```js
+// usage
+const Validator = {
+  age: isInteger
+  ...
+}
+// sample error
+{
+  age: {
+    error: 'invalidInteger',
+    params: {
+      value: '5.5'
+    }
+  }
+}
+```
