@@ -6,8 +6,14 @@
  <th>function</th><th>Error</th>
 </tr>
 </thead>
+<tbody>
+ <tr>
+   <td>required</td>
+   <td>error: 'required'<br>params: null</td>
+ </tr>
+</tbody>
 </table>
-**required 
+
 
 This validation function tells Sapin that the property is in fact an object or an array an that each of its value must be validated with the _itemValidator_. Errors will the set at property[index|key]. 
 
