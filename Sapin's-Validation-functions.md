@@ -1,40 +1,33 @@
 # Required fields
 
-<table>
-<thead>
-<tr>
- <th>function</th><th>Error</th>
-</tr>
-</thead>
-<tbody>
- <tr>
-   <td>required</td>
-   <td>error: 'required'<br>params: null</td>
- </tr>
-</tbody>
-</table>
-
-
-This validation function tells Sapin that the property is in fact an object or an array an that each of its value must be validated with the _itemValidator_. Errors will the set at property[index|key]. 
-
-The collectionValidator is applied to the entire property if no errors where found in its items. The error will be set at property._error, thus conforming to redux-form way of handling errors. 
-
-Example: 
+**required**
+Data must not be null, undefined or equal to an empty string.
 ```js
-const AddressValidator = {
-  civicNumber: required,
-  zipCode: [required, isZipCode],
-  city: [required, maxLength(50)],
-  stateId: [required]
+// sample error
+{
+  error: 'required',
+  params: null
+}
+```
+**requiredIfOtherFieldIsTrue(otherFieldName), requiredIfOtherFieldIsFalse(otherFieldName)**
+Applies the _required_ validation function only if *sibling* property _otherFieldName_ is true|false.
+
+
+```js
+// the following does not work as otherFieldName is not a sibling of the property being validated
+{
+  someBoolean: required,
+  nestedObject: {
+    myProp: requiredIfOtherFieldIsTrue('someBoolean') // BAD, does not use a sibling
+  }
 }
 
-const twoAddressesRequired = ({value}) => {
-  if (!value || value.length < 2) return 'atLeastTwoRequired'
-  return null
-}
-
-const ClientFileValidator = {
-   addresses: collection(AddressValidator, twoAddressesRequired),
-   ...
+// Good
+{
+ ...
+  nestedObject: {
+    someBoolean: required,
+    myProp: requiredIfOtherFieldIsTrue('someBoolean') // will work properly
+  }
 }
 ```
