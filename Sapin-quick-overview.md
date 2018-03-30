@@ -6,7 +6,8 @@ An object that describes, for each property, the _Validation functions_ that sho
 
 ```js
 // Load validation functions
-import {validate, required, collection, isPhone, isInteger} from 'sapin'
+import {validate, required, collection, isInteger} from 'sapin'
+import {isPhone} from 'myCustomValidators'
 
 // create a validator object
 const UserValidator = {
