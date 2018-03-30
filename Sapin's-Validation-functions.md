@@ -109,3 +109,53 @@ const Validator = {
   }
 }
 ```
+**isPositive, isNegative**
+
+Field value must be a number >= 0 ('valueShouldBePositive') or < 0 ('valueShouldBeNegative').
+
+```js
+// usage
+const Validator = {
+  age: isPositive
+  ...
+}
+// sample error
+{
+  age: {
+    error: 'valueShouldBePositive',
+    params: {
+      value: '-7'
+    }
+  }
+}
+```
+
+**isGt(value: Number), isGte(value: Number), isLt(value: Number), isLte(value: Number)**
+
+Field's value is converted to a _Number_ and then compared to value. Each function returns 'invalidNumber' if the field's value is _NaN_, or one of the following:
+
+Gt: valueShouldBeGt
+
+Gte: valueShouldBeGte
+
+Lt: valueShouldBeLt
+
+Lte: valueShouldBeGte
+
+```js
+// usage
+const Validator = {
+  age: Gte(21)
+  ...
+}
+// sample error
+{
+  age: {
+    error: 'valueShouldBeGte',
+    params: {
+      value: '20',
+      threshold: 21
+    }
+  }
+}
+```
