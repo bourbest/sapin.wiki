@@ -1,33 +1,66 @@
 # Required fields
 
 **required**
+
 Data must not be null, undefined or equal to an empty string.
 ```js
+// usage
+const Validator = {
+  myField: required
+  ...
+}
 // sample error
 {
-  error: 'required',
-  params: null
+  myField: {
+    error: 'required',
+    params: null
+  }
 }
 ```
-**requiredIfOtherFieldIsTrue(otherFieldName), requiredIfOtherFieldIsFalse(otherFieldName)**
+
+**requiredIfOtherFieldIsTrue(otherFieldName: string), requiredIfOtherFieldIsFalse(otherFieldName: string)**
+
 Applies the _required_ validation function only if *sibling* property _otherFieldName_ is true|false.
 
-
 ```js
-// the following does not work as otherFieldName is not a sibling of the property being validated
-{
-  someBoolean: required,
+// usage
+const Validator = {
+  ...
   nestedObject: {
-    myProp: requiredIfOtherFieldIsTrue('someBoolean') // BAD, does not use a sibling
+    someBoolean: required,
+    myProp: requiredIfOtherFieldIsTrue('someBoolean')
   }
 }
 
-// Good
+// sample error
 {
- ...
   nestedObject: {
-    someBoolean: required,
-    myProp: requiredIfOtherFieldIsTrue('someBoolean') // will work properly
+    myProp: {
+      error: 'required',
+      params: null
+    }
+  }
+}
+```
+
+
+**requiredIfOtherFieldEquals(otherFieldName: string, values: string|array of strings)**
+
+Applies the _required_ validation function only if *sibling* property _otherFieldName_ equals to one of the provided values. If an array is provided, Sapin will build a _Set_ to keep things efficient. Note that the field's value is interpreted as a string, hence the necessity of providing strings to the _value_ parameter.
+
+```js
+// usage
+const Validator = {
+  ...
+  cityId: required,
+  someQuestion: requiredIfOtherFieldEquals('cityId', ['1', '12'])
+}
+
+// sample error
+{
+  someQuestion: {
+    error: 'required',
+    params: null
   }
 }
 ```
