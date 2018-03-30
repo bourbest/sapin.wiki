@@ -133,14 +133,10 @@ const Validator = {
 **isGt(value: Number), isGte(value: Number), isLt(value: Number), isLte(value: Number)**
 
 Field's value is converted to a _Number_ and then compared to value. Each function returns 'invalidNumber' if the field's value is _NaN_, or one of the following:
-
-Gt: valueShouldBeGt
-
-Gte: valueShouldBeGte
-
-Lt: valueShouldBeLt
-
-Lte: valueShouldBeGte
+* Gt: 'valueShouldBeGt'
+* Gte: 'valueShouldBeGte'
+* Lt: 'valueShouldBeLt'
+* Lte: 'valueShouldBeGte'
 
 ```js
 // usage
@@ -155,6 +151,34 @@ const Validator = {
     params: {
       value: '20',
       threshold: 21
+    }
+  }
+}
+```
+
+**isGtField(otherFieldName: string, otherFieldLabel: string), isGteToField(otherFieldName: string, otherFieldLabel: string), isLtField(otherFieldName: string, otherFieldLabel: string), isLteToField(otherFieldName: string, otherFieldLabel: string)**
+
+Field's value is converted to a _Number_ and then compared to the _sibling_ property _otherFieldName_. Note that if property _otherFieldName_ is _NaN_ then no validation occurs (and thus no error is returned). Each function returns 'invalidNumber' if the field's value is _NaN_, or one of the following:
+* isGtField: 'valueShouldBeGtField'
+* isGteToField: 'valueShouldBeGteField'
+* LtField: 'valueShouldBeLtField'
+* LteToField: 'valueShouldBeLteField'
+
+```js
+// usage
+const Validator = {
+  salary: isNumber,
+  paidTax: [isNumber, isLteToField('salary', 'your salary')]
+  ...
+}
+// sample error
+{
+  age: {
+    error: 'valueShouldBeLteField',
+    params: {
+      value: '10 000',
+      otherFieldValue: '11 000',
+      otherFieldLabel: 'your salary'
     }
   }
 }
