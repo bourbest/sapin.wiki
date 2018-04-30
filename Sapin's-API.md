@@ -4,8 +4,12 @@
 * integer
 * date
 * boolean
-* arrayOf
-* dictionary
+
+## collections
+### arrayOf(itemValidators: object|function|PropertyDefinition, collectionValidators: function|array(function))
+### dictionary(itemValidators: object|function|PropertyDefinition, collectionValidators: function|array(function))
+* itemValidators: function that returns a _PropertyDefinition_ instance or an object that describe the objects expected in the collection.
+* collectionValidators: validators that will be applied to the whole collection. Any error will be set to [propName]._error
 
 # Required fields
 
