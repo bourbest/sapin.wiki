@@ -1,3 +1,12 @@
+# Types
+* string
+* number
+* integer
+* date
+* boolean
+* arrayOf
+* dictionary
+
 # Required fields
 
 **required**
@@ -6,7 +15,7 @@ Data must not be null, undefined or equal to an empty string.
 ```js
 // usage
 const Validator = {
-  myField: required
+  myField: string(required)
   ...
 }
 // sample error
@@ -27,8 +36,8 @@ Applies the _required_ validation function only if *sibling* property _otherFiel
 const Validator = {
   ...
   nestedObject: {
-    someBoolean: required,
-    myProp: requiredIfOtherFieldIsTrue('someBoolean')
+    someBoolean: boolean(required),
+    myProp: string(requiredIfOtherFieldIsTrue('someBoolean'))
   }
 }
 
@@ -52,8 +61,8 @@ Applies the _required_ validation function only if *sibling* property _otherFiel
 // usage
 const Validator = {
   ...
-  cityId: required,
-  someQuestion: requiredIfOtherFieldEquals('cityId', ['1', '12'])
+  cityId: integer(required),
+  someQuestion: string(requiredIfOtherFieldEquals('cityId', ['1', '12']))
 }
 
 // sample error
@@ -74,7 +83,7 @@ Field value must be a valid number.
 ```js
 // usage
 const Validator = {
-  myField: isNumber
+  myField: string(isNumber)
   ...
 }
 // sample error
@@ -96,7 +105,7 @@ Field value must be a valid integer.
 ```js
 // usage
 const Validator = {
-  age: isInteger
+  age: string(isInteger)
   ...
 }
 // sample error
@@ -116,7 +125,7 @@ Field value must be a number >= 0 ('valueShouldBePositive') or < 0 ('valueShould
 ```js
 // usage
 const Validator = {
-  age: isPositive
+  age: integer(isPositive)
   ...
 }
 // sample error
@@ -130,9 +139,9 @@ const Validator = {
 }
 ```
 
-**isGt(value: Number), isGte(value: Number), isLt(value: Number), isLte(value: Number)**
+**isGt(value: Number|Date|String), isGte(value: Number|Date|String), isLt(value: Number|Date|String), isLte(value: Number|Date|String)**
 
-Field's value is converted to a _Number_ and then compared to value. Each function returns 'invalidNumber' if the field's value is _NaN_, or one of the following:
+Field's value is converted with the getter function and then compared to value. Each function returns one of the following:
 * Gt: 'valueShouldBeGt'
 * Gte: 'valueShouldBeGte'
 * Lt: 'valueShouldBeLt'
@@ -141,7 +150,7 @@ Field's value is converted to a _Number_ and then compared to value. Each functi
 ```js
 // usage
 const Validator = {
-  age: Gte(21)
+  age: integer(Gte(21))
   ...
 }
 // sample error
@@ -158,7 +167,7 @@ const Validator = {
 
 **isGtField(otherFieldName: string, otherFieldLabel: string), isGteToField(otherFieldName: string, otherFieldLabel: string), isLtField(otherFieldName: string, otherFieldLabel: string), isLteToField(otherFieldName: string, otherFieldLabel: string)**
 
-Field's value is converted to a _Number_ and then compared to the _sibling_ property _otherFieldName_. Note that if property _otherFieldName_ is _NaN_ then no validation occurs (and thus no error is returned). Each function returns 'invalidNumber' if the field's value is _NaN_, or one of the following:
+Field's value is converted with the getter function then compared to the _sibling_ property _otherFieldName_. Note that the property _otherFieldName_ is is also converted using the getter function and that no validation occurs if the converted value is null (and thus no error is returned). Each function returns one of the following:
 * isGtField: 'valueShouldBeGtField'
 * isGteToField: 'valueShouldBeGteField'
 * LtField: 'valueShouldBeLtField'
@@ -167,8 +176,8 @@ Field's value is converted to a _Number_ and then compared to the _sibling_ prop
 ```js
 // usage
 const Validator = {
-  salary: isNumber,
-  paidTax: [isNumber, isLteToField('salary', 'your salary')]
+  salary: number,
+  paidTax: number(isLteToField('salary', 'your salary'))
   ...
 }
 // sample error
@@ -184,14 +193,14 @@ const Validator = {
 }
 ```
 
-**withinRange(minValue: Number, maxValue: Number)**
+**withinRange(minValue: Number|Date|String, maxValue: Number|Date|String)**
 
-Field's value is converted to a _Number_ and then compared to _minValue_ and _maxValue_. The function returns 'invalidNumber' if the field's value is _NaN_, or 'valueNotInRange' if the value falls outside the acceptable range.
+Field's value is converted using the getter function and then compared to _minValue_ and _maxValue_. The function returns 'valueNotInRange' if the value falls outside the acceptable range, or null if the converted value is null.
 
 ```js
 // usage
 const Validator = {
-  quantity: [isInteger, withinRange(1, 10)]
+  quantity: integer(withinRange(1, 10))
   ...
 }
 // sample error
@@ -218,7 +227,7 @@ Validate that the string length is at least/most _length_. Note that minLength d
 ```js
 // usage
 const Validator = {
-  password: [required, minLength(6)]
+  password: string([required, minLength(6)])
   ...
 }
 // sample error
