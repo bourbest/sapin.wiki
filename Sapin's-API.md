@@ -14,7 +14,8 @@ dictionary(itemValidators: object|function|PropertyDefinition, collectionValidat
 * itemValidators: function that returns a _PropertyDefinition_ instance or an object that describe the objects expected in the collection.
 * collectionValidators: validators that will be applied to the whole collection. Any error will be set to [propName]._error
 
-# Required fields
+# Validation Functions
+## Required fields
 
 **required**
 
@@ -81,7 +82,7 @@ const Validator = {
 }
 ```
 
-# Number fields
+## Number fields
 
 **isNumber**
 
@@ -146,6 +147,7 @@ const Validator = {
 }
 ```
 
+## Comparison
 **isGt(value: Number|Date|String), isGte(value: Number|Date|String), isLt(value: Number|Date|String), isLte(value: Number|Date|String)**
 
 Field's value is converted with the getter function and then compared to value. Each function returns one of the following:
@@ -223,7 +225,7 @@ const Validator = {
 }
 ```
 
-# String fields
+## String fields
 
 **maxLength(maxLength: Number), minLength(minLength: Number)**
 
