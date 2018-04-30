@@ -1,7 +1,7 @@
 # High level API overview
 
 ## Schema class
-This class accepts an object that describes the structure of the model. Each property should be mapped to a _PropertyDefinition_ instance or an object whose properties are mapped to a _PropertyDefinition_ instance. A _PropertyDefinition_ has a members that describe how the value should be interpreted (e.g. an integer, a string, a date, etc.), what _Validation Functions_ must be called in order to validate the property's value and how it should be transformed once validated. Sapin provides helper functions, such as _string_, _number_ and others that allows you to build a complex schema easily. The following is a simple example, see _Type functions_ and _Validation Functions_ for more info.
+This class accepts an object that describes the structure of the model. Each property should be mapped to a _PropertyDefinition_ instance or an object whose properties are mapped to a _PropertyDefinition_ instance. A _PropertyDefinition_ has members that describe how the value should be interpreted (e.g. an integer, a string, a date, etc.), what _Validation Functions_ must be called in order to validate the property's value and how it should be transformed once validated. Sapin provides helper functions, such as _string_, _number_ and others that allows you to build a complex schema easily. The following is a simple example, see _Type functions_ and _Validation Functions_ for more info.
 
 ```js
 // Load validation functions
