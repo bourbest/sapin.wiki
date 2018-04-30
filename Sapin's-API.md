@@ -1,4 +1,5 @@
 # Types
+The following functions return a _PropertyDefinition_ that perform standard transformations and type validations.
 * string(validators: function|array(function))
 * number(validators: function|array(function))
 * integer(validators: function|array(function))
