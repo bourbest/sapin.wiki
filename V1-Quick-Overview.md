@@ -19,7 +19,7 @@ const userSchema = new Schema({
     city: string(required) 
   },
   acceptsNewsLetter: bool,
-  newsLetterIds: arrayOf(integer, atLeastOneIfOtherFieldIsTrue('acceptsNewsLetter))
+  newsLetterIds: arrayOf(integer, atLeastOneIfOtherFieldIsTrue('acceptsNewsLetter'))
 })
 
 ```
