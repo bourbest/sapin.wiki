@@ -69,7 +69,7 @@ A custom _Validation Function_ must accept an object with the following properti
 * siblings: an object that contains the sibling properties of the property being validated. For example, with the userSchema above, a custom validation function applied to the city property would receive an object containing civicNumber, streetName and city, while the same function applied to lastName would receive firstName, lastName, age, phones, address, etc.
 * entity: the whole object being validated
  
-Unless the custom _Validation function_ is some kind of "required" variant, it should return no error when the given value is empty. Sapin _isEmptyValue_ can be used for that, but any logic can be applied here. The function should return _null_ when no errors where encountered, or either a string or an object with the following structure:
+Unless the custom _Validation function_ is some kind of "required" variant, it should return no error when the given value is empty. Sapin's _isEmptyValue_ can be used for that, but any logic can be applied here. The function should return _null_ when no errors where encountered, or either a string or an object with the following structure:
 ```js
 // sample error object
 const err = {
