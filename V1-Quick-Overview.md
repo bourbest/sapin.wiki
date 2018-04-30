@@ -24,14 +24,17 @@ const userSchema = new Schema({
 
 ```
 
-### validate (entity: object, schema: Schema)
+### validate (entity: object, schema: Schema, logUnknownProperties: bool)
+* entity: the object that must be validated against the schema
+* schema: the schema used to validate the entity
+* logUnknownProperties: (default _false_) the function will treat any unexpected property as an error and set the error object corresponding property to 'sapin.unknownProperty'
 
 This function iterates over each property of _entity_ and checks if any of its corresponding _Validation Functions_ (defined in the _schema_ instance) produces an error. The validation functions are executed in the order they are defined. Only the first error encountered per property is returned. Note that for a collection property, the collectionValidators are executed in addition to any of its members and the error will be stored in _error.
 
 ## PropertyDefinition class
-**PropertyDefinition (validationType: string, getter: function, validators: function|array(function), typeValidator: function, transform: function, collectionValidators: function|array(function)**
+**PropertyDefinition (valueType: string, getter: function, validators: function|array(function), typeValidator: function, transform: function, collectionValidators: function|array(function)**
 
-* valueType: describes what kind of value is mapped to the property. It will usually be ValueTypes.value, but it could also be ValueType.collectionOfValues or ValueType.collectionOfObjects. 
+* valueType: describes what kind of value is mapped to the property. It will usually be ValueTypes.value, but it could also be ValueTypes.collectionOfValues or ValueTypes.collectionOfObjects. 
 * getter: a function that can convert the property value to the necessary for its validation. For example, you might want to store a price as a string by perform validation with its _Number_ representation. The getter function would convert the value to a _Number_, while the transform function will return it as a string.
 * validators: (optional) can be a _Validation Function_ or an array of _Validation Function_. These functions will be executed by the _validate function_ in the order they are provided.
 * typeValidator: (optional) a _Validation function_ that will be inserted at the beginning of _validators_. Like all _Validation Functions_, it must not return an error when the value is empty (see _isEmptyValue_).
